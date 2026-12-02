@@ -32,6 +32,16 @@ Cursor, Codex, Copilot, Gemini CLI, and anything else that reads `SKILL.md`
 
 **[grilling](./docs/planning/grilling.md)** — Stress-test designs and develop ideas with human expertise before handing off implementation.
 
+#### Development
+
+**[document-tone](./docs/development/document-tone.md)** — Review and refine documents for plain tone, readability, structure, and information prioritization.
+
+**[independent-review](./docs/development/independent-review.md)** — Run critical multi-role reviews of plans, mechanisms, decisions, or documents with unbiased subagents.
+
+**[reporting](./docs/development/reporting.md)** — Write standalone, bottom-line-up-front status and progress reports in plain English.
+
+**[test-debloat](./docs/development/test-debloat.md)** — Prune phantom, trivial, redundant, and overly granular tests from a test suite.
+
 #### Recommended third-party skills
 
 **[scanpy-scrna-seq](./docs/third-party/scanpy-scrna-seq.md)** — Single-cell RNA-seq analysis with Scanpy.
@@ -50,9 +60,12 @@ Claude Code and Codex can add it and install plugins separately:
 ```bash
 claude plugin marketplace add https://github.com/HelmholtzAI-Consultants-Munich/helmholtz-agent-skills
 claude plugin install method-skills@helmholtz-agent-skills
+claude plugin install development-skills@helmholtz-agent-skills
 ```
 
-`method-skills` contains `dataset-scouting`, `grilling`, and `pureclip-optimization`.
+`method-skills` contains `dataset-scouting` and `pureclip-optimization`.
+`development-skills` contains `document-tone`, `grilling`, `independent-review`, `reporting`,
+and `test-debloat`.
 The local grilling skill replaces the former external plugin; existing users can follow
 the [grilling migration instructions](./docs/planning/grilling.md#replacing-an-earlier-installation).
 
@@ -64,7 +77,8 @@ For Cursor and other `SKILL.md` harnesses, use `npx skills` [(see official docs)
 The installer asks which skills to take and which agents to install them into. Add `-g` to
 install globally rather than the current project, and run `npx skills update` to refresh them later.
 
-`npx skills` only resolves local marketplace paths, so it installs this repo's method skills.
+`npx skills` only resolves local marketplace paths, so it installs this repo's local plugins
+(`method-skills` and `development-skills`).
 Add other sources the same way:
 
 ```bash
