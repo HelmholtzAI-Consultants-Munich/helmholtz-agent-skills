@@ -5,14 +5,26 @@
   "plugins": [
     {
       "name": "method-skills",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "source": "./plugins/method-skills",
       "skills": [
         "./skills/dataset-scouting",
-        "./skills/grilling",
         "./skills/pureclip-optimization"
       ],
       "description": "Method skills that belong to no single tool"
+    },
+    {
+      "name": "development-skills",
+      "version": "0.1.0",
+      "source": "./plugins/development-skills",
+      "skills": [
+        "./skills/document-tone",
+        "./skills/grilling",
+        "./skills/independent-review",
+        "./skills/reporting",
+        "./skills/test-debloat"
+      ],
+      "description": "General development, planning, writing, and review skills"
     },
     {
       "name": "biotope",

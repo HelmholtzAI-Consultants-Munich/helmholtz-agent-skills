@@ -1,0 +1,3 @@
+interface:
+  display_name: "Independent Review"
+  short_description: "Run critical multi-role reviews with unbiased subagents"

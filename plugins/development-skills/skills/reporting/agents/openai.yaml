@@ -1,0 +1,3 @@
+interface:
+  display_name: "Reporting"
+  short_description: "Write standalone, BLUF-structured status and progress reports"

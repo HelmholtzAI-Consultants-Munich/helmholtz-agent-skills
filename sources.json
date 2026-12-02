@@ -11,7 +11,7 @@
   ],
   "sources": [
     {
-      "name": "helmholtz-agent-skills",
+      "name": "method-skills",
       "tier": "public",
       "type": "local",
       "path": "plugins/method-skills/skills",
@@ -21,8 +21,23 @@
       "about": "Method skills that belong to no single tool.",
       "skills": [
         "dataset-scouting",
-        "grilling",
         "pureclip-optimization"
+      ]
+    },
+    {
+      "name": "development-skills",
+      "tier": "public",
+      "type": "local",
+      "path": "plugins/development-skills/skills",
+      "homepage": "https://github.com/HelmholtzAI-Consultants-Munich/helmholtz-agent-skills",
+      "install": "npx skills add HelmholtzAI-Consultants-Munich/helmholtz-agent-skills",
+      "about": "General development, planning, writing, and review skills.",
+      "skills": [
+        "document-tone",
+        "grilling",
+        "independent-review",
+        "reporting",
+        "test-debloat"
       ]
     },
     {

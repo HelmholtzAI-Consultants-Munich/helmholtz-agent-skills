@@ -26,14 +26,14 @@ npx skills add HelmholtzAI-Consultants-Munich/helmholtz-agent-skills --skill gri
 https://github.com/HelmholtzAI-Consultants-Munich/helmholtz-agent-skills
 ```
 
-Select `method-skills`. [Walkthrough](../claude-science.md).
+Select `development-skills`. [Walkthrough](../claude-science.md).
 
 ## Replacing an earlier installation
 
 Remove the former external grilling plugin or skill, then install this version through
-`method-skills` or the command above. Keep one active grilling definition.
+`development-skills` or the command above. Keep one active grilling definition.
 
 ## Source
 
-- [Local skill](../../plugins/method-skills/skills/grilling/SKILL.md)
+- [Local skill](../../plugins/development-skills/skills/grilling/SKILL.md)
 - Maintained here, inspired by [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling).

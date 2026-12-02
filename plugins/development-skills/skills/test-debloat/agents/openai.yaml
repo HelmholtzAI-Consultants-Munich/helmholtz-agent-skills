@@ -1,0 +1,3 @@
+interface:
+  display_name: "Test Debloat"
+  short_description: "Review and prune redundant, trivial, or bloated tests"

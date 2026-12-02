@@ -33,6 +33,7 @@ XML_TAG = re.compile(r"<[a-zA-Z/][^>]*>")
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
 # Markdown links to files in the skill, e.g. [format](./references/datasheet-format.md).
 LOCAL_LINK = re.compile(r"\[[^\]]*\]\((?!https?://|mailto:|#)([^)\s]+)")
+HOME_PATH = re.compile(r"(?:/Users/|/home/|[A-Za-z]:\\Users\\)[^\s\"'`)]+")
 JUNK_NAMES = {".DS_Store", "__MACOSX", "__pycache__"}
 
 
@@ -163,6 +164,22 @@ def check_junk(directory: Path) -> list[str]:
     return [f"remove {name} before publishing" for name in junk]
 
 
+def check_portability(directory: Path) -> list[str]:
+    """Flag hardcoded user home paths that leak machine-specific context."""
+    problems: list[str] = []
+    for path in sorted(directory.rglob("*")):
+        if not path.is_file() or any(part in JUNK_NAMES for part in path.parts):
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for match in sorted(set(HOME_PATH.findall(text))):
+            rel = path.relative_to(directory)
+            problems.append(f"{rel} contains hardcoded local path {match!r}")
+    return problems
+
+
 def check_skill(directory: Path) -> list[str]:
     """Return every problem found in one skill directory. Empty means it is clean."""
     skill_md = directory / "SKILL.md"
@@ -177,6 +194,7 @@ def check_skill(directory: Path) -> list[str]:
         *check_description(frontmatter.get("description")),
         *check_links(skill_md, directory),
         *check_junk(directory),
+        *check_portability(directory),
     ]
 
 
